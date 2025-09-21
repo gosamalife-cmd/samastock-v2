@@ -1,0 +1,3 @@
+self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open('samastock-v1'); await c.addAll(['/','/manifest.json']);})()); self.skipWaiting();});
+self.addEventListener('activate',e=>{e.waitUntil(self.clients.claim());});
+self.addEventListener('fetch',e=>{ const r=e.request; if(r.method!=='GET') return; e.respondWith((async()=>{ const c=await caches.open('samastock-v1'); const m=await c.match(r); if(m) return m; try{ const f=await fetch(r); if(f&&f.status===200) c.put(r,f.clone()); return f; }catch(err){ return m || Response.error(); } })()); });

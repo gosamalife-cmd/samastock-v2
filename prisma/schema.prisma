@@ -1,0 +1,6 @@
+generator client { provider = "prisma-client-js" }
+datasource db { provider = "postgresql"; url = env("DATABASE_URL") }
+
+enum Role { admin management economat cuisine caisse }
+enum Uom { kg g l ml unit }
+model Users { id String @id @default(uuid()) email String @unique display_name String? role Role @default(economat) created_at DateTime @default(now()) }

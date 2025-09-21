@@ -1,0 +1,1 @@
+-- See earlier message for full DDL; run in Supabase SQL editor.
